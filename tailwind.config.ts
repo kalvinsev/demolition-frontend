@@ -14,6 +14,14 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Adds pb-safe, pt-safe etc. for iOS notch/home indicator
+    function ({ addUtilities }: { addUtilities: (u: Record<string, Record<string, string>>) => void }) {
+      addUtilities({
+        ".pb-safe": { paddingBottom: "env(safe-area-inset-bottom, 0px)" },
+        ".pt-safe": { paddingTop: "env(safe-area-inset-top, 0px)" },
+      });
+    },
+  ],
 };
 export default config;
